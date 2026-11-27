@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmony of Hope Giving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@300;400;500&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: the concert flyer as a phone page. Poster art on top, one giving card, three steps, ring to close. */
+  --bg: #1a0606;
+  --gold: #fdb84f;
+  --gold-soft: #c98f3d;
+  --ink: #f6ece0;
+  --line: rgba(253, 184, 79, 0.4);
+  --display: "Italiana", Georgia, serif;
+  --body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --script: "Dancing Script", "Brush Script MT", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background-color: var(--bg);
+  background-image: url(assets/bg.jpg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+.wrap { max-width: 540px; margin: 0 auto; padding: 0 0 56px; }
+
+/* Hero uses the poster's own coordinates (924 wide) */
+.hero { position: relative; width: 100%; aspect-ratio: 924 / 640; container-type: inline-size; }
+.hero img { position: absolute; display: block; }
+.hero .art { left: 0; top: 0; width: 100%; }
+.hero .logo { left: 5.2%; top: 4.2%; width: 14.5%; }
+.hero .presents {
+  position: absolute; right: 8.5%; top: 47.4%;
+  font-size: clamp(6.5px, 1.95cqw, 11px);
+  letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+  color: var(--gold); font-weight: 400;
+}
+.hero .title { left: 36.8%; top: 51.6%; width: 54.6%; }
+
+.body { padding: 0 22px; }
+h1 {
+  margin: 8px 0 0;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(38px, 11.5vw, 56px); line-height: 1.04;
+  color: var(--gold); text-wrap: balance;
+}
+.lead { margin: 22px 0 0; font-size: 17px; max-width: 42ch; }
+.lead + .lead { margin-top: 14px; }
+.lead strong { color: var(--gold); font-weight: 500; }
+.verse {
+  margin: 28px 0 0; font-family: var(--script);
+  font-size: 22px; line-height: 1.35; color: var(--gold);
+}
+.verse span { display: block; margin-top: 2px; font-size: 17px; color: var(--gold-soft); }
+
+.give {
+  margin-top: 32px; padding: 26px 22px 24px;
+  border: 1px solid var(--line); border-radius: 20px;
+  background: rgba(253, 184, 79, 0.07);
+}
+.label {
+  margin: 0 0 2px; font-size: 11px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold-soft); font-weight: 400;
+}
+.fps {
+  margin: 0; font-family: var(--display);
+  font-size: clamp(42px, 14vw, 60px); line-height: 1.1;
+  color: var(--gold); letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums; word-break: break-all;
+  user-select: all; -webkit-user-select: all;
+}
+.acct { margin: 0; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
+button.copy {
+  margin-top: 22px; width: 100%; min-height: 56px; padding: 14px 18px;
+  border: 0; border-radius: 999px; background: var(--gold); color: #2a0d05;
+  font-family: var(--body); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+}
+button.copy:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button.copy:active { transform: translateY(1px); }
+.note { margin: 12px 0 0; min-height: 1.5em; font-size: 14px; color: var(--gold); }
+
+.steps-h {
+  margin: 34px 0 14px; font-family: var(--display); font-weight: 400;
+  font-size: 28px; color: var(--gold);
+}
+ol.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: s; }
+ol.steps li {
+  counter-increment: s; display: grid; grid-template-columns: 38px 1fr;
+  gap: 14px; align-items: start; font-size: 16px;
+}
+ol.steps li::before {
+  content: counter(s); display: grid; place-items: center;
+  width: 38px; height: 38px; border: 1px solid var(--gold); border-radius: 50%;
+  font-family: var(--display); font-size: 20px; color: var(--gold);
+}
+
+.ring { position: relative; width: min(300px, 80%); margin: 40px auto 0; }
+.ring img { width: 100%; display: block; }
+.ring p {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 56%; margin: 0; text-align: center;
+  font-family: var(--script); font-size: clamp(17px, 5.4vw, 22px); line-height: 1.3; color: var(--gold);
+}
+.receipt {
+  margin: 34px 0 0; padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: 13px; color: #d9c9b6;
+}
+.receipt a { color: var(--gold); text-underline-offset: 3px; }
+.foot {
+  margin: 26px 0 0; text-align: center; font-size: 11px;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-soft);
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img class="art" src="assets/art_top.png" alt="">
+    <img class="logo" src="assets/logo.png" alt="Hong Kong Adventist Academy">
+    <div class="presents">Hong Kong Adventist Academy presents</div>
+    <img class="title" src="assets/title.png" alt="Harmony of Hope">
+  </div>
+
+  <div class="body">
+    <h1>Let the music move you</h1>
+
+    <p class="lead">Tonight you heard what a few voices and a few instruments can do together. <strong>Your gift can do the same for a student.</strong></p>
+    <p class="lead">Every gift helps more HKAA students join the 2027 Cambodia Mission Trip and grow by serving others.</p>
+
+    <p class="verse">&ldquo;God loveth a cheerful giver.&rdquo;<span>2 Corinthians 9:7</span></p>
+
+    <section class="give" aria-labelledby="fps-label">
+      <p class="label" id="fps-label">FPS ID</p>
+      <p class="fps" id="fps-id">109889287</p>
+      <p class="label" style="margin-top:16px">Account name</p>
+      <p class="acct">Hong Kong Adventist Academy</p>
+      <button class="copy" id="copy-btn" type="button">Copy FPS ID</button>
+      <p class="note" id="copy-note" role="status" aria-live="polite"></p>
+    </section>
+
+    <h2 class="steps-h">Give in under a minute</h2>
+    <ol class="steps">
+      <li>Tap the gold button to copy the FPS ID.</li>
+      <li>Open your banking app and choose FPS transfer.</li>
+      <li>Paste the ID, check that the name reads Hong Kong Adventist Academy, enter any amount you wish, and confirm.</li>
+    </ol>
+
+    <div class="ring">
+      <img src="assets/ring.png" alt="">
+      <p>Thank you for being part of the harmony</p>
+    </div>
+
+    <p class="receipt">An official receipt (above HKD$100) will only be issued upon request. Please give us your full legal name and email address so we can issue it properly. Questions: <a href="mailto:payment@hkaa.edu.hk">payment@hkaa.edu.hk</a>.</p>
+
+    <p class="foot">Hong Kong Adventist Academy</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-btn");
+  var note = document.getElementById("copy-note");
+  var idEl = document.getElementById("fps-id");
+  function done(msg) { note.textContent = msg; }
+  function selectText() {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(idEl);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) {}
+  }
+  btn.addEventListener("click", function () {
+    var value = idEl.textContent.trim();
+    var p;
+    try { p = navigator.clipboard.writeText(value); } catch (e) { p = null; }
+    if (p && p.then) {
+      p.then(function () { done("Copied. Now open your banking app."); })
+       .catch(function () { selectText(); done("Press and hold the number to copy it."); });
+    } else {
+      selectText();
+      done("Press and hold the number to copy it.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
